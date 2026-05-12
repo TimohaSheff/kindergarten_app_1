@@ -1,0 +1,81 @@
+{
+  "name": "kindergarten-app",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "concurrently \"npm run server\" \"npm run client\"",
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "test": "start-server-and-test dev http://localhost:3001 'testcafe chrome tests/*.test.js'",
+    "test:debug": "start-server-and-test dev http://localhost:3001 'testcafe chrome tests/*.test.js --debug-mode'",
+    "test:live": "start-server-and-test dev http://localhost:3001 'testcafe chrome tests/*.test.js --live'",
+    "server": "nodemon server/index.js",
+    "client": "set PORT=3001 && react-scripts start",
+    "build": "react-scripts build --stats",
+    "analyze": "webpack-bundle-analyzer build/bundle-stats.json",
+    "test:auth": "testcafe chrome tests/e2e/auth.test.js",
+    "test:children": "testcafe chrome tests/e2e/children.test.js",
+    "test:groups": "testcafe chrome tests/e2e/groups.test.js",
+    "test:menu": "testcafe chrome tests/e2e/menu.test.js",
+    "test:services": "testcafe chrome tests/e2e/services.test.js",
+    "test:attendance": "testcafe chrome tests/e2e/attendance.test.js",
+    "test:headless": "testcafe chrome:headless tests/e2e/**/*.test.js",
+    "test:report": "testcafe chrome tests/e2e/**/*.test.js --reporter html:tests/report.html",
+    "eject": "react-scripts eject"
+  },
+  "dependencies": {
+    "@emotion/react": "^11.11.3",
+    "@emotion/styled": "^11.11.0",
+    "@mui/icons-material": "^5.15.6",
+    "@mui/material": "^5.15.6",
+    "@mui/x-date-pickers": "^6.19.2",
+    "@reduxjs/toolkit": "^2.8.1",
+    "antd": "^5.25.1",
+    "axios": "^1.6.7",
+    "bcryptjs": "^2.4.3",
+    "chart.js": "^4.4.9",
+    "cors": "^2.8.5",
+    "date-fns": "^2.30.0",
+    "dotenv": "^16.4.1",
+    "express": "^4.18.2",
+    "express-validator": "^7.0.1",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^1.4.5-lts.1",
+    "notistack": "^3.0.2",
+    "pg": "^8.11.3",
+    "react": "^18.2.0",
+    "react-chartjs-2": "^5.3.0",
+    "react-dom": "^18.2.0",
+    "react-redux": "^9.2.0",
+    "react-router-dom": "^6.21.3",
+    "react-scripts": "5.0.1",
+    "redux": "^5.0.1"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^5.17.0",
+    "@testing-library/react": "^13.4.0",
+    "@testing-library/user-event": "^13.5.0",
+    "concurrently": "^8.2.2",
+    "nodemon": "^3.0.1",
+    "start-server-and-test": "^2.0.12",
+    "testcafe": "^3.3.0",
+    "webpack-bundle-analyzer": "^4.10.2"
+  },
+  "eslintConfig": {
+    "extends": [
+      "react-app",
+      "react-app/jest"
+    ]
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  }
+}

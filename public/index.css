@@ -1,0 +1,190 @@
+/* === Основные настройки страницы Документов === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: #f3f6fb;
+  color: #2c3e50;
+  line-height: 1.5;
+}
+
+/* Контейнер страницы */
+.container.page_maincontent {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 30px 25px 50px;
+}
+
+/* Хлебные крошки / Заголовок */
+.breadcrumb_block {
+  margin-bottom: 35px;
+}
+
+.base-section__title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #1a2b4c;
+  border-bottom: 3px solid #2563eb;
+  display: inline-block;
+  padding-bottom: 10px;
+  margin-bottom: 25px;
+  letter-spacing: -0.3px;
+}
+
+/* === Секция документа === */
+.basicinfo-section {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 30px 35px;
+  box-shadow: 0 6px 20px rgba(0, 20, 50, 0.06);
+  border: 1px solid #eaedf2;
+}
+
+/* Сброс стилей для списков */
+.reset_ul_ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Разделитель между крупными группами */
+.basicinfo_section {
+  margin-bottom: 35px;
+  padding-bottom: 30px;
+  border-bottom: 1px dashed #d9e1ef;
+}
+
+.basicinfo_section:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+/* Теги категорий (например, "Документы", "Родительская плата") */
+.baseinfo-tag {
+  display: inline-block;
+  background: #eef4ff;
+  color: #1e40af;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  padding: 8px 18px;
+  border-radius: 30px;
+  margin-bottom: 20px;
+  border: 1px solid #ccddfa;
+}
+
+/* Строка документа */
+.wi-arr-block {
+  margin-bottom: 12px;
+}
+
+.basicinfo-list__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fafbfd;
+  padding: 16px 22px;
+  border-radius: 12px;
+  transition: all 0.2s ease;
+  border: 1px solid #f0f3f9;
+  margin-bottom: 6px;
+}
+
+.basicinfo-list__item:hover {
+  background: #ffffff;
+  border-color: #ccddfa;
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.08);
+}
+
+/* Название документа */
+.base-input_tolls-label span {
+  font-weight: 500;
+  font-size: 1rem;
+  color: #1e293b;
+  cursor: default;
+  display: flex;
+  align-items: center;
+}
+
+/* Убираем подчеркивание у заголовков, которые не кликабельны */
+.base-input_tolls-label span[onclick] {
+  cursor: default;
+  text-decoration: none;
+}
+
+/* Ссылка "Скачать документ" */
+.base-download-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #2563eb;
+  color: #ffffff !important;
+  text-decoration: none;
+  padding: 10px 22px;
+  border-radius: 30px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  transition: background 0.2s ease, transform 0.1s ease;
+  border: none;
+  margin-left: 20px;
+  flex-shrink: 0;
+}
+
+.base-download-link:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(37, 99, 235, 0.3);
+}
+
+.base-download-link span img {
+  width: 16px;
+  height: 16px;
+  filter: brightness(0) invert(1);
+  margin-left: 2px;
+}
+
+/* Фикс для родительского блока, если нужно */
+.base-input {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.base-input_tolls-label {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  justify-content: space-between;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .basicinfo-list__item {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 15px;
+  }
+  
+  .base-download-link {
+      margin-left: 0;
+      width: 100%;
+      justify-content: center;
+  }
+  
+  .basicinfo-section {
+      padding: 20px 15px;
+  }
+  
+  .base-section__title {
+      font-size: 1.5rem;
+  }
+}
